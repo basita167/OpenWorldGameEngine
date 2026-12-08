@@ -24,13 +24,12 @@ The primary objective of this project was to explore low-level game development 
 Raylib provides the underlying graphics and input-handling functionality, while the core world representation, rendering logic, and game implementation are developed in C.
 
 Special attention was given to maintaining a lightweight implementation capable of running on relatively modest hardware.
-Technologies Used
+
+ToolsTechnologies Used
 - C
 - Raylib
 - OpenGL
-- 3D Mathematics
-- Real-time Rendering
-- Game Development
+
 Project Objectives
 This project demonstrates practical experience in:
 - Systems-level programming with C.
