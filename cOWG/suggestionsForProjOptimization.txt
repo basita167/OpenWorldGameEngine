@@ -1,0 +1,22 @@
+Good question — this is really about **draw call count and per-frame CPU vertex generation**, not literal "mesh" count. Here's what's driving it in your code and how to cut it down, roughly in order of impact:
+
+**1. Bake static structures into one Model instead of calling DrawCube/DrawCylinder every frame (biggest win)**
+
+Right now, `DrawCementIndustry()` issues ~60+ immediate-mode calls *every single frame*, and each `DrawCylinder` regenerates all its slice vertices from scratch every call. That's CPU work happening 50 times a second for geometry that never moves.
+
+The fix: build it **once** in `CreateCementIndustry()` — generate each piece's mesh (`GenMeshCube`, `GenMeshCylinder`), merge their vertex data into one combined `Mesh`, `UploadMesh()` it once, and store the resulting `Model` in the struct. Then `DrawCementIndustry()` becomes a single `DrawModel()` call per frame instead of 60+. This applies just as much to your village houses, warehouse, and silos.
+
+**2. Instance the repeated pieces**
+
+You have 6 identical silos and 8 identical pallets. Instead of drawing each one's geometry separately, generate the silo geometry *once* and use `DrawMeshInstanced()` with an array of 6 transform matrices. Same for pallets, village houses, trees when you bring them back. This turns "N objects × M primitives" into one draw call regardless of N.
+
+**3. You're already leaning on raylib's auto-batching, but it has limits**
+
+`rlLoadRenderBatch(1, 8192*8)` merges consecutive same-texture/no-texture draws into fewer actual GPU submissions — that's good and already helps your untextured `DrawCube` calls batch together. But it doesn't eliminate the CPU cost of *regenerating* cylinder vertex data every frame, and it flushes once you switch texture/material (e.g. hitting the textured university gate mid-batch).
+
+**4. Cheap wins you can do right now without restructuring:**
+- Lower `CEMENT_CYL_SLICES` further (10 → 6-8) for distant/background silos — fewer vertices per cylinder, and at PS1-style low-poly it won't look worse.
+- Add frustum-awareness, not just distance: a landmark behind the camera still draws currently since you only check `Vector3Distance`.
+- Skip redrawing static complexes' internal detail (pipes, small tanks) past a further distance threshold — a simple LOD: full detail close, just the main hall boxes far away.
+
+**Recommendation:** the mesh-baking approach (#1) will get you the most CPU back for the least ongoing complexity, since it turns your whole cement industry, warehouse, and village-house geometry into "build once, draw once per frame" instead of "rebuild every frame." Want me to rewrite `cementIndustry.c` to bake into a single `Model` at creation time? It's a bigger change (need to merge mesh vertex/index data manually since raylib doesn't ship a built-in mesh-merge helper), but I can put that together if you want the real fix rather than the cheap tweaks.

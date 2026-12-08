@@ -1,0 +1,41 @@
+This project is an experimental open-world game inspired by classic open-world titles such as GTA III and GTA: San Andreas, with an emphasis on building game mechanics and rendering systems from scratch using the Raylib graphics library.
+
+The project explores how large 3D environments can be represented and rendered efficiently while keeping the implementation relatively lightweight and CPU-friendly.
+Technical Highlights
+- Programming Language: C
+- Graphics Library: Raylib
+- Rendering: Real-time 3D rendering
+- World Representation: Classical Meshes and Geomateries though heavier textures/Geomateries can be added. 
+- Environment: Procedurally structured terrain and 3D world elements
+- World Dimensions: 513 × 513 map grid
+- Rendering Resolution: 240 × 160
+- Architecture: Lightweight, low-level game development approach
+Key Features
+- 3D open-world environment.
+- Custom world representation and rendering logic.
+- Low-resolution rendering approach for lightweight graphics processing.
+- Real-time camera and player interaction.
+- Texture-based environment rendering.
+- CPU-conscious rendering implementation.
+
+Development Approach
+The primary objective of this project was to explore low-level game development using C rather than relying on heavyweight game engines.
+
+Raylib provides the underlying graphics and input-handling functionality, while the core world representation, rendering logic, and game implementation are developed in C.
+
+Special attention was given to maintaining a lightweight implementation capable of running on relatively modest hardware.
+Technologies Used
+- C
+- Raylib
+- OpenGL
+- 3D Mathematics
+- Real-time Rendering
+- Game Development
+Project Objectives
+This project demonstrates practical experience in:
+- Systems-level programming with C.
+- 3D graphics programming.
+- Game engine fundamentals.
+- Spatial data representation.
+- Rendering optimization.
+- Memory and computational resource awareness.
